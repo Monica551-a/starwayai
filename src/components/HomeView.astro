@@ -194,9 +194,10 @@ const solutionsBaseHref = withBase(routes.solutions);
           {sol.tab}
         </button>
       ))}
+      <span class="sol-tab-indicator" id="homeSolIndicator" aria-hidden="true"></span>
     </div>
 
-    <div class="sol-stage">
+    <div class="sol-stage" id="homeSolStage">
       <div class="sol-stage-media">
         <img
           id="homeSolImg"
@@ -264,17 +265,41 @@ const solutionsBaseHref = withBase(routes.solutions);
 <script define:vars={{ solutionsBase: solutionsBaseHref }}>
   const dataEl = document.getElementById('homeSolutionsData');
   const solutions = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+  const tabsWrap = document.getElementById('homeSolTabs');
+  const indicator = document.getElementById('homeSolIndicator');
+  const stage = document.getElementById('homeSolStage');
   let activeIdx = 0;
+
+  // Preload solution WebP images for flicker-free cross-switching
+  solutions.forEach((s) => {
+    const pre = new Image();
+    pre.src = s.image;
+  });
+
+  function positionIndicator(animate) {
+    if (!tabsWrap || !indicator) return;
+    const activeTab = tabsWrap.querySelector('.sol-tab.active');
+    if (!activeTab) return;
+    if (!animate) indicator.classList.remove('is-animated');
+    indicator.style.width = `${activeTab.offsetWidth}px`;
+    indicator.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
+    if (!animate) {
+      window.requestAnimationFrame(() => indicator.classList.add('is-animated'));
+    }
+  }
 
   function updateSolution(idx) {
     if (!solutions.length) return;
-    activeIdx = (idx + solutions.length) % solutions.length;
+    const nextIdx = (idx + solutions.length) % solutions.length;
+    if (nextIdx === activeIdx) return;
+    activeIdx = nextIdx;
     const item = solutions[activeIdx];
     const img = document.getElementById('homeSolImg');
     const title = document.getElementById('homeSolTitle');
     const summary = document.getElementById('homeSolSummary');
     const points = document.getElementById('homeSolPoints');
     const link = document.getElementById('homeSolDetailLink');
+
     if (img) {
       img.src = item.image;
       img.alt = item.imageAlt;
@@ -287,11 +312,20 @@ const solutionsBaseHref = withBase(routes.solutions);
         .join('');
     }
     if (link) link.href = `${solutionsBase}#${item.id}`;
+
     document.querySelectorAll('#homeSolTabs .sol-tab').forEach((tab, i) => {
       const isAct = i === activeIdx;
       tab.classList.toggle('active', isAct);
       tab.setAttribute('aria-selected', String(isAct));
     });
+
+    positionIndicator(true);
+
+    if (stage) {
+      stage.classList.remove('animate-tab-panel');
+      void stage.offsetWidth;
+      stage.classList.add('animate-tab-panel');
+    }
   }
 
   document.querySelectorAll('#homeSolTabs .sol-tab').forEach((btn) => {
@@ -299,4 +333,10 @@ const solutionsBaseHref = withBase(routes.solutions);
   });
   document.getElementById('homeSolPrev')?.addEventListener('click', () => updateSolution(activeIdx - 1));
   document.getElementById('homeSolNext')?.addEventListener('click', () => updateSolution(activeIdx + 1));
+
+  positionIndicator(false);
+  window.addEventListener('resize', () => positionIndicator(false));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => positionIndicator(false));
+  }
 </script>

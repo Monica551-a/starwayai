@@ -134,16 +134,45 @@ html[lang="en"] .brand-cn {
   flex-shrink: 0;
 }
 
-.lang-toggle {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  padding: 6px 8px;
-  transition: color 0.15s ease;
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 9999px;
+  background: #F2F4F6;
+  border: 1px solid #E4E7ED;
 }
 
-.lang-toggle:hover {
+.lang-globe {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-secondary);
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+a.lang-opt:hover {
   color: var(--ink);
+}
+
+.lang-opt.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.08);
 }
 
 /* Pill Buttons & Text Action Links */
@@ -636,30 +665,19 @@ html[lang="en"] .hero-title {
   gap: 10px;
 }
 
-.circle-arrow {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid #DCDFE6;
-  background: #FFFFFF;
-  color: var(--ink);
-  font-size: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.15s ease;
-}
-
-.circle-arrow:hover {
-  border-color: var(--ink);
-}
-
 .sol-tabs {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  border-bottom: 1px solid #E4E7ED;
-  margin-bottom: 32px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 32px;
+  box-shadow: inset 0 -1px 0 #E4E7ED;
+  margin-bottom: 36px;
+  scrollbar-width: none;
+}
+
+.sol-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .sol-tab {
@@ -669,9 +687,11 @@ html[lang="en"] .hero-title {
   font-size: 15px;
   font-weight: 400;
   color: var(--ink-muted);
-  padding: 12px 0;
+  padding: 12px 0 14px;
   position: relative;
-  transition: color 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
 }
 
 .sol-tab:hover {
@@ -683,14 +703,68 @@ html[lang="en"] .hero-title {
   font-weight: 500;
 }
 
-.sol-tab.active::after {
-  content: '';
+.sol-tab-indicator {
+  pointer-events: none;
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--ink);
+  border-radius: 2px;
+  will-change: transform, width;
+}
+
+.sol-tab-indicator.is-animated {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-panel {
+  animation: tab-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.circle-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #DCDFE6;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circle-arrow:hover {
+  border-color: var(--ink);
+}
+
+.circle-arrow:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-tab-indicator.is-animated,
+  .circle-arrow {
+    transition: none;
+  }
+  .animate-tab-panel {
+    animation: none;
+  }
 }
 
 .sol-stage {

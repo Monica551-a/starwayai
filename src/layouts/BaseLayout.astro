@@ -118,9 +118,23 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
         </nav>
 
         <div class="header-actions">
-          <a href={switchHref} class="lang-toggle" hreflang={other === 'zh' ? 'zh-CN' : 'en'}>
-            {t.nav.switchLabel}
-          </a>
+          <div class="lang-pill" role="navigation" aria-label={locale === 'zh' ? '切换语言' : 'Language Switcher'}>
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            {locale === 'zh' ? (
+              <span class="lang-opt active" aria-current="true">中文</span>
+            ) : (
+              <a href={switchHref} class="lang-opt" hreflang="zh-CN">中文</a>
+            )}
+            {locale === 'en' ? (
+              <span class="lang-opt active" aria-current="true">EN</span>
+            ) : (
+              <a href={switchHref} class="lang-opt" hreflang="en">EN</a>
+            )}
+          </div>
           <a href={withBase(routes.contact)} class="pill-btn pill-btn-sm header-cta-desktop">
             {t.nav.cta}
           </a>
