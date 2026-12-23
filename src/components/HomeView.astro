@@ -39,13 +39,13 @@ const solutionsBaseHref = withBase(routes.solutions);
   </div>
 </section>
 
-<!-- Partner Logo Strip (Monochrome, clean 2-row balanced showcase) -->
+<!-- Partner Logo Strip (8 Verified Ecosystem Partners — Clean Single Row) -->
 <section class="partners-section" aria-label={t.homeSections.partnersLead}>
   <div class="container">
     <p class="partners-lead">{t.homeSections.partnersLead}</p>
     <div class="partners-rows">
       <div class="partners-row">
-        {PARTNER_LOGOS.slice(0, 7).map((logo) => (
+        {PARTNER_LOGOS.map((logo) => (
           <div class="partner-item" title={logo.name}>
             {logo.src ? (
               <img
@@ -53,24 +53,6 @@ const solutionsBaseHref = withBase(routes.solutions);
                 alt={logo.name}
                 style={`height:${logo.height || 24}px;`}
                 class="partner-img"
-                loading="lazy"
-              />
-            ) : (
-              <span class="partner-wordmark">{logo.name}</span>
-            )}
-          </div>
-        ))}
-      </div>
-      <div class="partners-row">
-        {PARTNER_LOGOS.slice(7).map((logo) => (
-          <div class="partner-item" title={logo.name}>
-            {logo.src ? (
-              <img
-                src={withBase(logo.src)}
-                alt={logo.name}
-                style={`height:${logo.height || 24}px;`}
-                class="partner-img"
-                loading="lazy"
               />
             ) : (
               <span class="partner-wordmark">{logo.name}</span>
@@ -82,88 +64,79 @@ const solutionsBaseHref = withBase(routes.solutions);
   </div>
 </section>
 
-<!-- Core Capabilities Asymmetric Bento -->
+<!-- Core Capabilities 5-Card Bento (Row 1: 2+1, Row 2: 1+1+1) -->
 <section class="section" id="capabilities">
   <div class="container">
-    <div class="section-head-row">
+    <div class="section-head-row section-head-split">
       <h2 class="section-title">{t.homeSections.capHeading}</h2>
-      <p class="section-desc">{t.homeSections.capDesc}</p>
+      <a href={withBase(routes.capabilities)} class="text-action">{t.homeSections.capAllLink}</a>
     </div>
 
-    <div class="bento-top">
-      <a href={withBase(`${routes.capabilities}#routing`)} class="bento-card bento-featured">
-        <div class="bento-copy">
-          <h3 class="bento-title">{capMap.routing.title}</h3>
-          <p class="bento-text">{capMap.routing.summary}</p>
-          <span class="text-action">{t.homeSections.capLearnMore}</span>
+    <div class="cap-bento-grid">
+      <a href={withBase(`${routes.capabilities}#routing`)} class="cap-bento-card cap-bento-wide">
+        <div class="cap-bento-wide-copy">
+          <div>
+            <h3 class="cap-bento-title cap-bento-title-lg">{capMap.routing.title}</h3>
+            <p class="cap-bento-desc">{capMap.routing.summary}</p>
+          </div>
+          <span class="cap-bento-pill cap-bento-pill-brand">{t.homeSections.capLearnMore}</span>
         </div>
-        <div class="bento-hw-stage">
-          <img src={withBase('/images/hw-gateway-clean.webp')} alt={capMap.routing.imageAlt} class="bento-hw-img" />
+        <div class="cap-bento-wide-media">
+          <img src={withBase('/images/hw-gateway-clean.webp')} alt={capMap.routing.imageAlt} class="cap-bento-wide-img" />
         </div>
       </a>
 
-      <div class="bento-right-stack">
-        <a href={withBase(`${routes.capabilities}#edge`)} class="bento-card bento-gradient">
-          <div class="bento-copy">
-            <h3 class="bento-title">{capMap.edge.title}</h3>
-            <p class="bento-text">{capMap.edge.summary}</p>
-            <span class="text-action">{t.homeSections.capLearnMore}</span>
-          </div>
-        </a>
-
-        <a href={withBase(`${routes.capabilities}#daq`)} class="bento-card bento-split-hw">
-          <div class="bento-copy">
-            <h3 class="bento-title">{capMap.daq.title}</h3>
-            <p class="bento-text">{capMap.daq.summary}</p>
-            <span class="text-action">{t.homeSections.capLearnMore}</span>
-          </div>
-          <div class="bento-mini-hw">
-            <img src={withBase('/images/hw-terminal.webp')} alt={capMap.daq.imageAlt} class="bento-terminal-img" />
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <div class="bento-bottom">
-      <div class="group-box">
-        <div class="group-box-head">
-          <div>
-            <h3 class="bento-title">{capMap.switching.title}</h3>
-            <p class="bento-text">{capMap.switching.summary}</p>
-          </div>
-          <a href={withBase(`${routes.capabilities}#switching`)} class="text-action">{t.homeSections.capDetailShort}</a>
+      <a href={withBase(`${routes.capabilities}#edge`)} class="cap-bento-card">
+        <div class="cap-bento-head">
+          <h3 class="cap-bento-title">{capMap.edge.title}</h3>
+          <p class="cap-bento-desc">{capMap.edge.summary}</p>
         </div>
-        <div class="subcard-row">
-          {capMap.switching.points.slice(0, 2).map((pt) => (
-            <div class="subcard">
-              <h4>{pt.h}</h4>
-              <p>{pt.p}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="group-box">
-        <div class="group-box-head">
-          <div>
-            <h3 class="bento-title">{capMap.cloud.title}</h3>
-            <p class="bento-text">{capMap.cloud.summary}</p>
+        <div class="cap-bento-foot">
+          <span class="cap-bento-pill">{t.homeSections.capDetailShort}</span>
+          <div class="cap-bento-thumb">
+            <img src={withBase('/images/hw-edge-board.webp')} alt={capMap.edge.imageAlt} class="cap-bento-thumb-img" />
           </div>
-          <a href={withBase(`${routes.capabilities}#cloud`)} class="text-action">{t.homeSections.capDetailShort}</a>
         </div>
-        <div class="subcard-row">
-          {capMap.cloud.points.slice(0, 2).map((pt) => (
-            <div class="subcard">
-              <h4>{pt.h}</h4>
-              <p>{pt.p}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+      </a>
 
-    <div class="section-foot-link">
-      <a href={withBase(routes.capabilities)} class="text-action">{t.homeSections.capAllLink}</a>
+      <a href={withBase(`${routes.capabilities}#switching`)} class="cap-bento-card">
+        <div class="cap-bento-head">
+          <h3 class="cap-bento-title">{capMap.switching.title}</h3>
+          <p class="cap-bento-desc">{capMap.switching.summary}</p>
+        </div>
+        <div class="cap-bento-foot">
+          <span class="cap-bento-pill">{t.homeSections.capDetailShort}</span>
+          <div class="cap-bento-thumb">
+            <img src={withBase('/images/hw-switch-cutout.webp')} alt={capMap.switching.imageAlt} class="cap-bento-thumb-img" loading="lazy" />
+          </div>
+        </div>
+      </a>
+
+      <a href={withBase(`${routes.capabilities}#daq`)} class="cap-bento-card">
+        <div class="cap-bento-head">
+          <h3 class="cap-bento-title">{capMap.daq.title}</h3>
+          <p class="cap-bento-desc">{capMap.daq.summary}</p>
+        </div>
+        <div class="cap-bento-foot">
+          <span class="cap-bento-pill">{t.homeSections.capDetailShort}</span>
+          <div class="cap-bento-thumb">
+            <img src={withBase('/images/hw-daq-cutout-v2.webp')} alt={capMap.daq.imageAlt} class="cap-bento-thumb-img" loading="lazy" />
+          </div>
+        </div>
+      </a>
+
+      <a href={withBase(`${routes.capabilities}#cloud`)} class="cap-bento-card">
+        <div class="cap-bento-head">
+          <h3 class="cap-bento-title">{capMap.cloud.title}</h3>
+          <p class="cap-bento-desc">{capMap.cloud.summary}</p>
+        </div>
+        <div class="cap-bento-foot">
+          <span class="cap-bento-pill">{t.homeSections.capDetailShort}</span>
+          <div class="cap-bento-thumb cap-bento-thumb-ui">
+            <img src={withBase('/images/hw-cloud-gui.webp')} alt={capMap.cloud.imageAlt} class="cap-bento-ui-img" loading="lazy" />
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -172,10 +145,7 @@ const solutionsBaseHref = withBase(routes.solutions);
 <section class="section" id="solutions">
   <div class="container">
     <div class="sol-top-bar">
-      <div>
-        <h2 class="section-title">{t.homeSections.solHeading}</h2>
-        <p class="section-desc">{t.homeSections.solDesc}</p>
-      </div>
+      <h2 class="section-title">{t.homeSections.solHeading}</h2>
       <div class="sol-arrows" aria-label="Switch Solution">
         <button type="button" class="circle-arrow" id="homeSolPrev" aria-label="Previous">←</button>
         <button type="button" class="circle-arrow" id="homeSolNext" aria-label="Next">→</button>
@@ -213,11 +183,10 @@ const solutionsBaseHref = withBase(routes.solutions);
           {solutionsWithBase[0].points.map((pt) => (
             <div class="sol-point">
               <strong>{pt.h}</strong>
-              <span>{pt.p}</span>
             </div>
           ))}
         </div>
-        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div class="sol-stage-actions">
           <a href={withBase(routes.contact)} class="pill-btn pill-btn-sm">{t.homeSections.solCta}</a>
           <a href={`${solutionsBaseHref}#${solutionsWithBase[0].id}`} id="homeSolDetailLink" class="text-action">
             {t.homeSections.solAllLink}
@@ -233,7 +202,6 @@ const solutionsBaseHref = withBase(routes.solutions);
   <div class="container">
     <div class="section-head-row">
       <h2 class="section-title">{t.homeSections.aboutHeading}</h2>
-      <p class="section-desc">{t.homeSections.aboutLead}</p>
     </div>
 
     <div class="about-feature">
@@ -242,7 +210,6 @@ const solutionsBaseHref = withBase(routes.solutions);
       </div>
       <div class="about-feature-copy">
         <p>{t.aboutPage.p1}</p>
-        <p>{t.aboutPage.p2}</p>
         <a href={withBase(routes.about)} class="text-action">{t.homeSections.aboutMore}</a>
       </div>
     </div>
@@ -250,7 +217,6 @@ const solutionsBaseHref = withBase(routes.solutions);
     <div class="cred-row">
       {t.aboutPage.credentials.map((cred) => (
         <div class="cred-item">
-          <span class="cred-idx">{cred.idx}</span>
           <h3>{cred.title}</h3>
           <p>{cred.desc}</p>
         </div>
@@ -270,7 +236,6 @@ const solutionsBaseHref = withBase(routes.solutions);
   const stage = document.getElementById('homeSolStage');
   let activeIdx = 0;
 
-  // Preload solution WebP images for flicker-free cross-switching
   solutions.forEach((s) => {
     const pre = new Image();
     pre.src = s.image;
@@ -308,7 +273,7 @@ const solutionsBaseHref = withBase(routes.solutions);
     if (summary) summary.textContent = item.summary;
     if (points) {
       points.innerHTML = item.points
-        .map((pt) => `<div class="sol-point"><strong>${pt.h}</strong><span>${pt.p}</span></div>`)
+        .map((pt) => `<div class="sol-point"><strong>${pt.h}</strong></div>`)
         .join('');
     }
     if (link) link.href = `${solutionsBase}#${item.id}`;
@@ -317,6 +282,10 @@ const solutionsBaseHref = withBase(routes.solutions);
       const isAct = i === activeIdx;
       tab.classList.toggle('active', isAct);
       tab.setAttribute('aria-selected', String(isAct));
+      if (isAct) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        tab.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+      }
     });
 
     positionIndicator(true);

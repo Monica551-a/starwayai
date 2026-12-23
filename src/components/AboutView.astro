@@ -31,19 +31,39 @@ const t = CONTENT[locale];
       </div>
     </div>
 
+    <div class="vmv-header section-head-row" id="values">
+      <h2 class="section-title">{t.aboutPage.vmvHeading}</h2>
+    </div>
+
+    <div class="vmv-row">
+      {t.aboutPage.vmv.map((item) => (
+        <div class="vmv-item">
+          <h3>{item.label}</h3>
+          <p>{item.desc}</p>
+        </div>
+      ))}
+    </div>
+
     <div class="cred-header section-head-row" id="credentials">
       <h2 class="section-title">{t.aboutPage.credHeading}</h2>
-      <p class="section-desc">{t.aboutPage.credNote}</p>
     </div>
 
     <div class="cred-row">
       {t.aboutPage.credentials.map((cred) => (
         <div class="cred-item">
-          <span class="cred-idx">{cred.idx}</span>
           <h3>{cred.title}</h3>
           <p>{cred.desc}</p>
         </div>
       ))}
+    </div>
+
+    <div class="cert-showcase">
+      <img
+        src={withBase('/images/cert-honors-showcase.webp')}
+        alt={t.aboutPage.credHeading}
+        class="cert-showcase-img"
+        loading="lazy"
+      />
     </div>
   </div>
 </section>

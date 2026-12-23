@@ -9,56 +9,167 @@ interface Props {
 const { locale } = Astro.props;
 const t = CONTENT[locale];
 const routes = ROUTES[locale];
+const capIds = t.capabilities.map((c) => c.id);
 ---
 
 <section class="page-hero">
   <div class="container">
     <h1 class="page-hero-title">{t.capabilitiesPage.title}</h1>
     <p class="page-hero-lead">{t.capabilitiesPage.lead}</p>
-    <nav class="anchor-nav" aria-label="Capability Sections">
-      {t.capabilities.map((cap) => (
-        <a href={`#${cap.id}`}>{cap.num} {cap.shortTitle}</a>
-      ))}
-    </nav>
   </div>
 </section>
 
-<section class="section">
-  <div class="container cap-detail-list">
-    {t.capabilities.map((cap) => (
-      <article class="cap-detail-band" id={cap.id}>
-        <div class="cap-detail-top">
-          <div>
-            <span class="cap-detail-num">{cap.num}</span>
-            <h2 class="cap-detail-title">{cap.title}</h2>
-            <p class="cap-detail-intro">{cap.detailIntro}</p>
-          </div>
-          {cap.image && (
-            <div class:list={['cap-detail-visual', { framed: cap.imageMode === 'framed' }]}>
-              <img src={withBase(cap.image)} alt={cap.imageAlt || cap.title} loading="lazy" />
-            </div>
-          )}
-        </div>
+<section class="section section-tabbed">
+  <div class="container">
+    <div class="pill-filter-wrap">
+      <div class="pill-filter-track" role="tablist" aria-label="Capability Sections" id="capPillTrack">
+        <span class="pill-filter-indicator" id="capPillIndicator" aria-hidden="true"></span>
+        {t.capabilities.map((cap, idx) => (
+          <button
+            type="button"
+            class:list={['pill-filter-btn', { active: idx === 0 }]}
+            role="tab"
+            id={`tab-${cap.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${cap.id}`}
+            data-cap-tab={cap.id}
+          >
+            <span>{cap.shortTitle}</span>
+          </button>
+        ))}
+      </div>
+    </div>
 
-        <div class="cap-detail-points">
-          {cap.points.map((pt) => (
-            <div class="cap-detail-card">
-              <h3>{pt.h}</h3>
-              <p>{pt.p}</p>
+    <div class="cap-detail-stage" id="capDetailStage">
+      {t.capabilities.map((cap, idx) => (
+        <article
+          class="cap-detail-band"
+          id={`panel-${cap.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${cap.id}`}
+          data-cap-panel={cap.id}
+          hidden={idx !== 0}
+        >
+          <div class="cap-detail-top">
+            <div>
+              <h2 class="cap-detail-title">{cap.title}</h2>
+              <p class="cap-detail-intro">{cap.detailIntro}</p>
+              <a href={withBase(routes.contact)} class="text-action cap-detail-cta">{t.capabilitiesPage.consultLink}</a>
             </div>
-          ))}
-        </div>
-
-        <div class="cap-detail-foot">
-          <div>
-            <strong>{t.capabilitiesPage.applicableLabel}</strong>
-            <span>{cap.scenarios}</span>
+            {cap.image && (
+              <div class:list={['cap-detail-visual', { framed: cap.imageMode === 'framed' }]}>
+                <img src={withBase(cap.image)} alt={cap.imageAlt || cap.title} loading="eager" />
+              </div>
+            )}
           </div>
-          <a href={withBase(routes.contact)} class="text-action">{t.capabilitiesPage.consultLink}</a>
-        </div>
-      </article>
-    ))}
+
+          <div class="cap-detail-points">
+            {cap.points.map((pt) => (
+              <div class="cap-detail-card">
+                <h3>{pt.h}</h3>
+                <p>{pt.p}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
 <PreFooterCta locale={locale} />
+
+<script define:vars={{ validIds: capIds }}>
+  const track = document.getElementById('capPillTrack');
+  const indicator = document.getElementById('capPillIndicator');
+  const buttons = Array.from(document.querySelectorAll('#capPillTrack [data-cap-tab]'));
+  const panels = Array.from(document.querySelectorAll('#capDetailStage [data-cap-panel]'));
+  let activeId = validIds[0] || '';
+  let indicatorReady = false;
+
+  function moveIndicator(animate) {
+    if (!track || !indicator) return;
+    const activeBtn = buttons.find((b) => b.dataset.capTab === activeId);
+    if (!activeBtn) return;
+    if (!animate) indicator.classList.remove('is-animated');
+    const trackRect = track.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const left = Math.round(btnRect.left - trackRect.left + track.scrollLeft);
+    const width = Math.ceil(btnRect.width);
+    indicator.style.width = `${width}px`;
+    indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    if (!animate) {
+      window.requestAnimationFrame(() => {
+        indicator.classList.add('is-animated');
+        indicatorReady = true;
+      });
+    }
+  }
+
+  function selectCapability(id, options = {}) {
+    const { updateHash = false, animatePanel = true, scrollBtn = false } = options;
+    const targetId = validIds.includes(id) ? id : validIds[0];
+    if (!targetId) return;
+    const changed = targetId !== activeId;
+    activeId = targetId;
+
+    buttons.forEach((btn) => {
+      const isAct = btn.dataset.capTab === activeId;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+      if (isAct && scrollBtn) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        btn.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+    });
+
+    panels.forEach((panel) => {
+      const isAct = panel.dataset.capPanel === activeId;
+      panel.hidden = !isAct;
+      if (isAct && animatePanel && changed) {
+        panel.classList.remove('animate-tab-panel');
+        void panel.offsetWidth;
+        panel.classList.add('animate-tab-panel');
+      }
+    });
+
+    moveIndicator(indicatorReady && changed);
+
+    if (updateHash) {
+      try {
+        window.history.replaceState(null, '', `#${activeId}`);
+      } catch {
+        // Ignore history restrictions in sandboxed environments
+      }
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectCapability(btn.dataset.capTab || validIds[0], {
+        updateHash: true,
+        animatePanel: true,
+        scrollBtn: true,
+      });
+    });
+  });
+
+  function syncFromHash(animatePanel) {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash && validIds.includes(hash)) {
+      selectCapability(hash, { updateHash: false, animatePanel, scrollBtn: true });
+    } else {
+      selectCapability(validIds[0], { updateHash: false, animatePanel: false, scrollBtn: false });
+    }
+  }
+
+  syncFromHash(false);
+  window.addEventListener('hashchange', () => syncFromHash(true));
+  window.addEventListener('resize', () => moveIndicator(false));
+  if (typeof ResizeObserver !== 'undefined' && track) {
+    new ResizeObserver(() => moveIndicator(false)).observe(track);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => moveIndicator(false));
+  }
+</script>

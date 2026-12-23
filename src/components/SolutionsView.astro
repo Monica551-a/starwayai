@@ -9,49 +9,252 @@ interface Props {
 const { locale } = Astro.props;
 const t = CONTENT[locale];
 const routes = ROUTES[locale];
+const solIds = t.solutions.map((s) => s.id);
 ---
 
 <section class="page-hero">
   <div class="container">
     <h1 class="page-hero-title">{t.solutionsPage.title}</h1>
     <p class="page-hero-lead">{t.solutionsPage.lead}</p>
-    <nav class="anchor-nav" aria-label="Industry Solutions">
-      {t.solutions.map((sol) => (
-        <a href={`#${sol.id}`}>{sol.tab}</a>
-      ))}
-    </nav>
   </div>
 </section>
 
-<section class="section">
-  <div class="container sol-full-list">
-    {t.solutions.map((sol, idx) => (
-      <article class:list={['sol-full-band', { reverse: idx % 2 === 1 }]} id={sol.id}>
-        <div class="sol-full-media">
-          <img src={withBase(sol.image)} alt={sol.imageAlt} loading="lazy" />
-        </div>
-        <div class="sol-full-copy">
-          <h2>{sol.title}</h2>
-          <p class="sol-full-summary">{sol.summary}</p>
-          <div class="sol-triad">
-            <div class="sol-triad-row">
-              <strong>{t.solutionsPage.challengeLabel}</strong>
-              <p>{sol.challenge}</p>
+<section class="section section-tabbed" id="solutionsContent">
+  <div class="container">
+    <div class="pill-filter-wrap">
+      <div class="pill-filter-track" role="tablist" aria-label="Industry Solutions" id="solPillTrack">
+        <span class="pill-filter-indicator" id="solPillIndicator" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="pill-filter-btn active"
+          role="tab"
+          id="sol-tab-all"
+          aria-selected="true"
+          data-sol-filter="all"
+        >
+          <span>{t.solutionsPage.allTab}</span>
+        </button>
+        {t.solutions.map((sol) => (
+          <button
+            type="button"
+            class="pill-filter-btn"
+            role="tab"
+            id={`sol-tab-${sol.id}`}
+            aria-selected="false"
+            aria-controls={`sol-panel-${sol.id}`}
+            data-sol-filter={sol.id}
+          >
+            <span>{sol.tab}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- All Industries Clean 3x3 Visual Grid (Zero Truncated Small Text) -->
+    <div class="sol-overview-grid" id="solOverviewGrid">
+      {t.solutions.map((sol) => (
+        <button
+          type="button"
+          class="sol-overview-card"
+          data-sol-open={sol.id}
+        >
+          <div class="sol-overview-media">
+            <img src={withBase(sol.image)} alt={sol.imageAlt} loading="lazy" />
+          </div>
+          <div class="sol-overview-body">
+            <h2>{sol.title}</h2>
+            <span class="text-action">{t.solutionsPage.cardCta}</span>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <!-- Single Industry Full Detail Stage (Single-Layer Hairline Layout) -->
+    <div class="sol-detail-stage" id="solDetailStage" hidden>
+      {t.solutions.map((sol) => (
+        <article
+          class="sol-full-band"
+          id={`sol-panel-${sol.id}`}
+          role="tabpanel"
+          aria-labelledby={`sol-tab-${sol.id}`}
+          data-sol-panel={sol.id}
+          hidden
+        >
+          <div class="sol-full-media">
+            <img src={withBase(sol.image)} alt={sol.imageAlt} loading="lazy" />
+          </div>
+          <div class="sol-full-copy">
+            <h2>{sol.title}</h2>
+            <p class="sol-full-summary">{sol.summary}</p>
+            <div class="sol-triad">
+              <div class="sol-triad-row">
+                <strong>{t.solutionsPage.challengeLabel}</strong>
+                <p>{sol.challenge}</p>
+              </div>
+              <div class="sol-triad-row">
+                <strong>{t.solutionsPage.architectureLabel}</strong>
+                <p>{sol.architecture}</p>
+              </div>
+              <div class="sol-triad-row">
+                <strong>{t.solutionsPage.valueLabel}</strong>
+                <p>{sol.value}</p>
+              </div>
             </div>
-            <div class="sol-triad-row">
-              <strong>{t.solutionsPage.architectureLabel}</strong>
-              <p>{sol.architecture}</p>
-            </div>
-            <div class="sol-triad-row">
-              <strong>{t.solutionsPage.valueLabel}</strong>
-              <p>{sol.value}</p>
+            <div class="sol-detail-actions">
+              <a href={withBase(routes.contact)} class="pill-btn pill-btn-sm">{t.solutionsPage.consultBtn}</a>
+              <button type="button" class="text-action-btn" data-sol-back="all">{t.solutionsPage.backToAll}</button>
             </div>
           </div>
-          <a href={withBase(routes.contact)} class="pill-btn pill-btn-sm">{t.solutionsPage.consultBtn}</a>
-        </div>
-      </article>
-    ))}
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
 <PreFooterCta locale={locale} />
+
+<script define:vars={{ validIds: solIds }}>
+  const track = document.getElementById('solPillTrack');
+  const indicator = document.getElementById('solPillIndicator');
+  const buttons = Array.from(document.querySelectorAll('#solPillTrack [data-sol-filter]'));
+  const overviewGrid = document.getElementById('solOverviewGrid');
+  const detailStage = document.getElementById('solDetailStage');
+  const panels = Array.from(document.querySelectorAll('#solDetailStage [data-sol-panel]'));
+  const contentTop = document.getElementById('solutionsContent');
+  let activeFilter = 'all';
+  let indicatorReady = false;
+
+  function moveIndicator(animate) {
+    if (!track || !indicator) return;
+    const activeBtn = buttons.find((b) => b.dataset.solFilter === activeFilter);
+    if (!activeBtn) return;
+    if (!animate) indicator.classList.remove('is-animated');
+    const trackRect = track.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const left = Math.round(btnRect.left - trackRect.left + track.scrollLeft);
+    const width = Math.ceil(btnRect.width);
+    indicator.style.width = `${width}px`;
+    indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    if (!animate) {
+      window.requestAnimationFrame(() => {
+        indicator.classList.add('is-animated');
+        indicatorReady = true;
+      });
+    }
+  }
+
+  function applyFilter(nextValue, options = {}) {
+    const { updateHash = false, animatePanel = true, scrollBtn = false, scrollTop = false } = options;
+    const target = nextValue === 'all' || validIds.includes(nextValue) ? nextValue : 'all';
+    const changed = target !== activeFilter;
+    activeFilter = target;
+
+    buttons.forEach((btn) => {
+      const isAct = btn.dataset.solFilter === activeFilter;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+      if (isAct && scrollBtn) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        btn.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+    });
+
+    if (activeFilter === 'all') {
+      if (overviewGrid) {
+        overviewGrid.hidden = false;
+        if (animatePanel && changed) {
+          overviewGrid.classList.remove('animate-tab-panel');
+          void overviewGrid.offsetWidth;
+          overviewGrid.classList.add('animate-tab-panel');
+        }
+      }
+      if (detailStage) detailStage.hidden = true;
+      panels.forEach((p) => { p.hidden = true; });
+    } else {
+      if (overviewGrid) overviewGrid.hidden = true;
+      if (detailStage) detailStage.hidden = false;
+      panels.forEach((p) => {
+        const isAct = p.dataset.solPanel === activeFilter;
+        p.hidden = !isAct;
+        if (isAct && animatePanel && changed) {
+          p.classList.remove('animate-tab-panel');
+          void p.offsetWidth;
+          p.classList.add('animate-tab-panel');
+        }
+      });
+    }
+
+    moveIndicator(indicatorReady && changed);
+
+    if (scrollTop && contentTop) {
+      const rect = contentTop.getBoundingClientRect();
+      if (rect.top < 68) {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        window.scrollTo({
+          top: window.scrollY + rect.top - 76,
+          behavior: reduced ? 'auto' : 'smooth',
+        });
+      }
+    }
+
+    if (updateHash) {
+      try {
+        const url = activeFilter === 'all' ? window.location.pathname : `#${activeFilter}`;
+        window.history.replaceState(null, '', url);
+      } catch {
+        // Ignore history restrictions in sandboxed environments
+      }
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.solFilter || 'all', {
+        updateHash: true,
+        animatePanel: true,
+        scrollBtn: true,
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-sol-open]').forEach((card) => {
+    card.addEventListener('click', () => {
+      applyFilter(card.dataset.solOpen || 'all', {
+        updateHash: true,
+        animatePanel: true,
+        scrollBtn: true,
+        scrollTop: true,
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-sol-back]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter('all', {
+        updateHash: true,
+        animatePanel: true,
+        scrollBtn: true,
+        scrollTop: true,
+      });
+    });
+  });
+
+  function syncFromHash(animatePanel) {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash && validIds.includes(hash)) {
+      applyFilter(hash, { updateHash: false, animatePanel, scrollBtn: true });
+    } else {
+      applyFilter('all', { updateHash: false, animatePanel: false, scrollBtn: false });
+    }
+  }
+
+  syncFromHash(false);
+  window.addEventListener('hashchange', () => syncFromHash(true));
+  window.addEventListener('resize', () => moveIndicator(false));
+  if (typeof ResizeObserver !== 'undefined' && track) {
+    new ResizeObserver(() => moveIndicator(false)).observe(track);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => moveIndicator(false));
+  }
+</script>

@@ -28,10 +28,18 @@ const baiduUrl =
         <div class="contact-dl-row">
           <dt>{c.officeLabel}</dt>
           <dd>{t.address}</dd>
+          <div class="map-links">
+            <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.amapBtn}</a>
+            <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.baiduBtn}</a>
+          </div>
         </div>
         <div class="contact-dl-row">
           <dt>{c.phoneLabel}</dt>
-          <dd><a href={t.phoneHref} class="micro-link">{t.phoneDisplay}</a></dd>
+          <dd>
+            <a href={t.phoneHref} class="micro-link">{t.phoneDisplay}</a>
+            <span class="micro-sep">/</span>
+            <a href={t.mobileHref} class="micro-link">{t.mobileDisplay}</a>
+          </dd>
         </div>
         <div class="contact-dl-row">
           <dt>{c.emailLabel}</dt>
@@ -41,15 +49,6 @@ const baiduUrl =
           </dd>
         </div>
       </dl>
-
-      <div class="map-box">
-        <strong>{c.mapTitle}</strong>
-        <p>{c.mapSub}</p>
-        <div class="map-links">
-          <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.amapBtn}</a>
-          <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.baiduBtn}</a>
-        </div>
-      </div>
     </div>
 
     <div class="contact-form-card">

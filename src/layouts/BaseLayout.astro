@@ -56,7 +56,7 @@ const orgSchema = {
   url: SITE_URL,
   logo: shareImg,
   email: t.email,
-  telephone: '+86-510-82806116',
+  telephone: ['+86-510-82806116', '+86-13244712202'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Room 901, No. 52 Jingxian Road, Xinwu District',
@@ -119,11 +119,6 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
 
         <div class="header-actions">
           <div class="lang-pill" role="navigation" aria-label={locale === 'zh' ? '切换语言' : 'Language Switcher'}>
-            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
             {locale === 'zh' ? (
               <span class="lang-opt active" aria-current="true">中文</span>
             ) : (
@@ -184,6 +179,8 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
           <p class="footer-meta">{t.address}</p>
           <p class="footer-meta">
             <a href={t.phoneHref}>{t.phoneDisplay}</a>
+            <span> / </span>
+            <a href={t.mobileHref}>{t.mobileDisplay}</a>
             <span> / </span>
             <a href={`mailto:${t.email}`}>{t.email}</a>
           </p>
