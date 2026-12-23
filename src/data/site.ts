@@ -152,6 +152,7 @@ export interface LocaleContent {
   contactPage: {
     title: string;
     lead: string;
+    directTitle: string;
     officeLabel: string;
     phoneLabel: string;
     emailLabel: string;
@@ -336,6 +337,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     contactPage: {
       title: '联系我们',
       lead: '欢迎围绕工业物联网组网、工业交换、AI 边缘计算或定制化行业方案与我们交流，我们将在 1 个工作日内响应。',
+      directTitle: '直接联系',
       officeLabel: '公司地址',
       phoneLabel: '联系电话',
       emailLabel: '商务邮箱',
@@ -765,6 +767,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     contactPage: {
       title: 'Contact Us',
       lead: 'Reach out to discuss industrial networking, switching, AI edge computing, or custom integration. Our engineering team responds within one business day.',
+      directTitle: 'Direct Contact',
       officeLabel: 'Office Address',
       phoneLabel: 'Telephone',
       emailLabel: 'Business Email',

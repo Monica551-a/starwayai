@@ -14,11 +14,17 @@ const baiduUrl =
   'https://api.map.baidu.com/geocoder?address=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%97%A0%E9%94%A1%E5%B8%82%E6%96%B0%E5%90%B4%E5%8C%BA%E6%99%AF%E8%B4%A4%E8%B7%AF52%E5%8F%B7&output=html&src=starwayai';
 ---
 
-<section class="contact-section">
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">{c.title}</h1>
+    <p class="page-hero-lead">{c.lead}</p>
+  </div>
+</section>
+
+<section class="section contact-section">
   <div class="container contact-layout">
     <div class="contact-info-col">
-      <h1 class="contact-title">{c.title}</h1>
-      <p class="contact-lead">{c.lead}</p>
+      <h2 class="contact-col-title">{c.directTitle}</h2>
 
       <dl class="contact-dl">
         <div class="contact-dl-row">
@@ -49,8 +55,8 @@ const baiduUrl =
           <dd class="contact-address-dd">
             <span>{t.address}</span>
             <div class="map-links">
-              <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="contact-map-link">{c.amapBtn}</a>
-              <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="contact-map-link">{c.baiduBtn}</a>
+              <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.amapBtn}</a>
+              <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.baiduBtn}</a>
             </div>
           </dd>
         </div>
