@@ -59,11 +59,33 @@ const t = CONTENT[locale];
 
     <div class="cert-showcase">
       <img
-        src={withBase('/images/cert-honors-showcase.webp')}
+        src={withBase('/images/cert-honors-wall.webp')}
         alt={t.aboutPage.credHeading}
         class="cert-showcase-img"
         loading="lazy"
       />
+    </div>
+
+    <div class="compliance-strip" aria-label={t.aboutPage.credHeading}>
+      {locale === 'zh' ? (
+        <>
+          <span>CE</span>
+          <span>FCC</span>
+          <span>RoHS</span>
+          <span>国家科技型中小企业</span>
+          <span>6+ 计算机软件著作权</span>
+          <span>无锡市物联网产业协会理事单位</span>
+        </>
+      ) : (
+        <>
+          <span>CE</span>
+          <span>FCC</span>
+          <span>RoHS</span>
+          <span>National Tech-Based SME</span>
+          <span>6+ Software Copyrights</span>
+          <span>Wuxi IoT Association Council</span>
+        </>
+      )}
     </div>
   </div>
 </section>

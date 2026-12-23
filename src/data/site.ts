@@ -155,6 +155,8 @@ export interface LocaleContent {
     officeLabel: string;
     phoneLabel: string;
     emailLabel: string;
+    hoursLabel: string;
+    hoursValue: string;
     copyBtn: string;
     copiedBtn: string;
     mapTitle: string;
@@ -172,6 +174,7 @@ export interface LocaleContent {
     topics: string[];
     msgLabel: string;
     msgPlaceholder: string;
+    requiredHint: string;
     submitBtn: string;
     submitSuccess: string;
   };
@@ -181,8 +184,10 @@ export interface LocaleContent {
     microLead: string;
   };
   footer: {
+    tagline: string;
     capCol: string;
     solCol: string;
+    solAllLabel: string;
     aboutCol: string;
     aboutLinks: { label: string; href: string }[];
     copyright: string;
@@ -229,7 +234,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       about: {
         title: '关于星为 — 江苏星为智能科技有限公司',
         description:
-          '江苏星为智能科技有限公司位于无锡新吴区，核心研发团队来自中国电子科技、华为、爱立信，获评科技型中小企业与无锡市物联网产业协会理事单位。',
+          '江苏星为智能科技有限公司位于无锡新吴区，核心研发团队来自中电科、华为、爱立信，获评科技型中小企业与无锡市物联网产业协会理事单位。',
       },
       contact: {
         title: '联系我们 — 星为智能 STARWAY',
@@ -279,7 +284,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       title: '关于星为智能',
       lead: '深耕工业通信与边缘智能，打造经得起工业现场考验的连接与计算底座。',
       p1: '江苏星为智能科技有限公司位于无锡新吴区，专注工业通信网关、工业以太网交换、AI 边缘计算、现场数据采控及物联网云管理平台研发与项目交付。',
-      p2: '公司核心研发团队来自中国电子科技、华为、爱立信等通信与工业技术机构，长期深耕 5G、工业以太网与人工智能边缘计算领域，具备从底层硬件设计、嵌入式系统到云端运维平台的全栈工程能力。',
+      p2: '公司核心研发团队来自中电科、华为、爱立信等通信与工业技术机构，长期深耕 5G、工业以太网与人工智能边缘计算领域，具备从底层硬件设计、嵌入式系统到云端运维平台的全栈工程能力。',
       p3: '面向能源电力、工业制造、交通运输、城市安防、油气矿山与政企自助终端等关键行业，星为以高可靠工程标准服务中国及欧洲、北美、东南亚等多个海外市场客户。',
       visualAlt: '无锡新吴区物联网产业周边实景',
       vmvHeading: '愿景、使命与价值观',
@@ -298,7 +303,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         {
           label: '价值观',
           enTag: 'VALUES',
-          desc: '工程务实、可靠为先、开放协作、长期主义——把每一条通信链路和每一次现场交付做到经得起时间检验。',
+          desc: '工作务实、可靠为先、开放协作、长期主义——把每一条通信链路和每一次现场交付做到经得起时间检验。',
         },
       ],
       credHeading: '企业资质与知识产权',
@@ -334,12 +339,14 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       officeLabel: '公司地址',
       phoneLabel: '联系电话',
       emailLabel: '商务邮箱',
+      hoursLabel: '工作时间',
+      hoursValue: '周一至周五 09:00 – 18:00',
       copyBtn: '复制',
       copiedBtn: '已复制',
       mapTitle: '江苏星为智能科技有限公司',
       mapSub: '江苏省无锡市新吴区景贤路52号901室',
-      amapBtn: '高德地图导航 →',
-      baiduBtn: '百度地图导航 →',
+      amapBtn: '高德地图 →',
+      baiduBtn: '百度地图 →',
       formTitle: '项目咨询与技术对接',
       nameLabel: '您的姓名 *',
       namePlaceholder: '请输入姓名',
@@ -347,16 +354,17 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       companyPlaceholder: '请输入公司或机构名称',
       contactLabel: '电话或邮箱 *',
       contactPlaceholder: '方便联系的手机号或企业邮箱',
-      topicLabel: '关注产品方向',
+      topicLabel: '关注产品方向（可多选）',
       topics: [
-        '工业无线路由与联网',
-        '工业以太网交换与组网',
+        '工业无线路由',
+        '工业以太网交换',
         'AI 边缘计算',
-        '工业数据采集与控制',
-        'Starway Cloud 云管理平台 / 行业整体方案',
+        '工业数据采控',
+        'Starway Cloud / 行业方案',
       ],
       msgLabel: '项目背景或需求说明',
       msgPlaceholder: '简述应用场景、设备接入方式、预期交付周期或定制诉求…',
+      requiredHint: '* 为必填项',
       submitBtn: '提交咨询',
       submitSuccess: '已收到您的咨询意向（当前为本地预览环境；正式上线阿里云后将直连企业邮箱与飞书提醒）。',
     },
@@ -366,8 +374,10 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       microLead: '需要直接沟通或获取资料？',
     },
     footer: {
+      tagline: '专注工业物联网通信、边缘计算与云端运维底座',
       capCol: '产品中心',
       solCol: '行业方案',
+      solAllLabel: '全部行业方案 →',
       aboutCol: '关于星为',
       aboutLinks: [
         { label: '公司简介与研发团队', href: '/about/' },
@@ -403,7 +413,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         title: '工业以太网交换与组网',
         summary: '覆盖非网管、L2+/L3 工业网管与高功率 PoE，构建毫秒级自愈现场主干网。',
         detailIntro: '提供从接入层到汇聚层的完整工业以太网交换机产品，保障现场大带宽、毫秒自愈与室外供电。',
-        image: '/images/hw-switch-cutout.webp',
+        image: '/images/hw-switch-unipoe.webp',
         imageAlt: '工业级网管以太网环网交换机硬件',
         imageMode: 'cutout',
         points: [
@@ -722,7 +732,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         {
           label: 'Values',
           enTag: '03',
-          desc: 'Engineering rigor, reliability first, open collaboration, and long-term focus—delivering hardware and software that stand the test of real industrial sites.',
+          desc: 'Pragmatic execution, reliability first, open collaboration, and long-term focus—delivering hardware and software that stand the test of real industrial sites.',
         },
       ],
       credHeading: 'Qualifications & Intellectual Property',
@@ -758,12 +768,14 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       officeLabel: 'Office Address',
       phoneLabel: 'Telephone',
       emailLabel: 'Business Email',
+      hoursLabel: 'Business Hours',
+      hoursValue: 'Mon – Fri, 09:00 – 18:00 (UTC+8)',
       copyBtn: 'Copy',
       copiedBtn: 'Copied',
       mapTitle: 'Jiangsu Starway Intelligent Technology Co., Ltd.',
       mapSub: 'Room 901, No. 52 Jingxian Road, Xinwu District, Wuxi, Jiangsu, China',
-      amapBtn: 'Open in Amap →',
-      baiduBtn: 'Open in Baidu Maps →',
+      amapBtn: 'Amap →',
+      baiduBtn: 'Baidu Maps →',
       formTitle: 'Project Inquiry',
       nameLabel: 'Name *',
       namePlaceholder: 'Your name',
@@ -773,14 +785,15 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       contactPlaceholder: 'Phone number or business email',
       topicLabel: 'Product & Solution Interest',
       topics: [
-        'Industrial Wireless Routing',
-        'Industrial Ethernet Switching',
+        'Wireless Routing',
+        'Industrial Switching',
         'AI Edge Computing',
-        'Data Acquisition & Remote Control',
-        'Starway Cloud / Integrated Industry Solution',
+        'Data Acquisition',
+        'Cloud / Turnkey Solution',
       ],
       msgLabel: 'Project Background & Requirements',
       msgPlaceholder: 'Briefly describe your scenario, field interfaces, or delivery timeline…',
+      requiredHint: '* Required fields',
       submitBtn: 'Submit Inquiry',
       submitSuccess: 'Inquiry received (local preview mode — production connects directly to Starway business email & Feishu alerts).',
     },
@@ -790,8 +803,10 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       microLead: 'Prefer direct contact with our team?',
     },
     footer: {
+      tagline: 'Industrial connectivity, edge AI, and cloud operations for mission-critical sites.',
       capCol: 'Products',
       solCol: 'Solutions',
+      solAllLabel: 'All Industry Solutions →',
       aboutCol: 'Company',
       aboutLinks: [
         { label: 'Company & R&D Team', href: '/en/about/' },
@@ -827,7 +842,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         title: 'Industrial Ethernet Switching',
         summary: 'Unmanaged, L2+/L3 managed, and rugged DIN-rail/rail-ready switching for deterministic industrial backbones.',
         detailIntro: 'Complete access-to-aggregation industrial Ethernet switching engineered for deterministic bandwidth, millisecond ring recovery, and rugged PoE.',
-        image: '/images/hw-switch-cutout.webp',
+        image: '/images/hw-switch-unipoe.webp',
         imageAlt: 'Industrial fast-ring managed Ethernet switch hardware',
         imageMode: 'cutout',
         points: [

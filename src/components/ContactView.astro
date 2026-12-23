@@ -14,39 +14,50 @@ const baiduUrl =
   'https://api.map.baidu.com/geocoder?address=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%97%A0%E9%94%A1%E5%B8%82%E6%96%B0%E5%90%B4%E5%8C%BA%E6%99%AF%E8%B4%A4%E8%B7%AF52%E5%8F%B7&output=html&src=starwayai';
 ---
 
-<section class="page-hero">
-  <div class="container">
-    <h1 class="page-hero-title">{c.title}</h1>
-    <p class="page-hero-lead">{c.lead}</p>
-  </div>
-</section>
-
-<section class="section">
+<section class="contact-section">
   <div class="container contact-layout">
-    <div>
+    <div class="contact-info-col">
+      <h1 class="contact-title">{c.title}</h1>
+      <p class="contact-lead">{c.lead}</p>
+
       <dl class="contact-dl">
-        <div class="contact-dl-row">
-          <dt>{c.officeLabel}</dt>
-          <dd>{t.address}</dd>
-          <div class="map-links">
-            <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.amapBtn}</a>
-            <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.baiduBtn}</a>
-          </div>
-        </div>
-        <div class="contact-dl-row">
-          <dt>{c.phoneLabel}</dt>
-          <dd>
-            <a href={t.phoneHref} class="micro-link">{t.phoneDisplay}</a>
-            <span class="micro-sep">/</span>
-            <a href={t.mobileHref} class="micro-link">{t.mobileDisplay}</a>
-          </dd>
-        </div>
         <div class="contact-dl-row">
           <dt>{c.emailLabel}</dt>
           <dd>
-            <a href={`mailto:${t.email}`} class="text-action">{t.email}</a>
-            <button type="button" class="copy-pill" id="copyEmailBtn">{c.copyBtn}</button>
+            <a href={`mailto:${t.email}`} class="contact-value-link">{t.email}</a>
+            <button type="button" class="copy-btn" id="copyEmailBtn" aria-label={c.copyBtn}>
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35" />
+                <path d="M3.5 10.5H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <span class="copy-btn-text">{c.copyBtn}</span>
+            </button>
           </dd>
+        </div>
+
+        <div class="contact-dl-row">
+          <dt>{c.phoneLabel}</dt>
+          <dd class="contact-phone-dd">
+            <a href={t.phoneHref} class="contact-value-link">{t.phoneDisplay}</a>
+            <span class="contact-sep" aria-hidden="true">/</span>
+            <a href={t.mobileHref} class="contact-value-link">{t.mobileDisplay}</a>
+          </dd>
+        </div>
+
+        <div class="contact-dl-row">
+          <dt>{c.officeLabel}</dt>
+          <dd class="contact-address-dd">
+            <span>{t.address}</span>
+            <div class="map-links">
+              <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="contact-map-link">{c.amapBtn}</a>
+              <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="contact-map-link">{c.baiduBtn}</a>
+            </div>
+          </dd>
+        </div>
+
+        <div class="contact-dl-row">
+          <dt>{c.hoursLabel}</dt>
+          <dd>{c.hoursValue}</dd>
         </div>
       </dl>
     </div>
@@ -57,35 +68,41 @@ const baiduUrl =
         <div class="form-row-2">
           <label class="field">
             <span>{c.nameLabel}</span>
-            <input type="text" required placeholder={c.namePlaceholder} />
+            <input type="text" name="name" required autocomplete="name" placeholder={c.namePlaceholder} />
           </label>
           <label class="field">
             <span>{c.companyLabel}</span>
-            <input type="text" required placeholder={c.companyPlaceholder} />
+            <input type="text" name="company" required autocomplete="organization" placeholder={c.companyPlaceholder} />
           </label>
         </div>
-        <div class="form-row-2">
-          <label class="field">
-            <span>{c.contactLabel}</span>
-            <input type="text" required placeholder={c.contactPlaceholder} />
-          </label>
-          <label class="field">
-            <span>{c.topicLabel}</span>
-            <select>
-              {c.topics.map((topic) => (
-                <option value={topic}>{topic}</option>
-              ))}
-            </select>
-          </label>
-        </div>
+
+        <label class="field">
+          <span>{c.contactLabel}</span>
+          <input type="text" name="contact" required placeholder={c.contactPlaceholder} />
+        </label>
+
+        <fieldset class="field-group">
+          <legend class="field-legend">{c.topicLabel}</legend>
+          <div class="topic-chips" role="group" aria-label={c.topicLabel}>
+            {c.topics.map((topic) => (
+              <button type="button" class="topic-chip" data-topic={topic} aria-pressed="false">
+                {topic}
+              </button>
+            ))}
+          </div>
+          <input type="hidden" name="topics" id="selectedTopicsInput" value="" />
+        </fieldset>
+
         <label class="field">
           <span>{c.msgLabel}</span>
-          <textarea rows="4" placeholder={c.msgPlaceholder}></textarea>
+          <textarea name="message" rows="4" placeholder={c.msgPlaceholder}></textarea>
         </label>
-        <div style="margin-top:6px;">
-          <button type="submit" class="pill-btn pill-btn-brand pill-btn-lg pill-btn-glow">{c.submitBtn}</button>
-          <p class="form-ok" id="contactFormOk" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="pill-btn pill-btn-brand pill-btn-lg">{c.submitBtn}</button>
+          <span class="form-hint">{c.requiredHint}</span>
         </div>
+        <p class="form-ok" id="contactFormOk" hidden></p>
       </form>
     </div>
   </div>
@@ -94,16 +111,40 @@ const baiduUrl =
 <script define:vars={{ copyText: c.copyBtn, copiedText: c.copiedBtn, successMsg: c.submitSuccess, emailVal: t.email }}>
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
+    const labelEl = copyBtn.querySelector('.copy-btn-text');
+    let timer;
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(emailVal);
       } catch (_) {}
-      copyBtn.textContent = copiedText;
-      setTimeout(() => {
-        copyBtn.textContent = copyText;
+      copyBtn.classList.add('is-copied');
+      if (labelEl) labelEl.textContent = copiedText;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (labelEl) labelEl.textContent = copyText;
       }, 1800);
     });
   }
+
+  const chipBtns = Array.from(document.querySelectorAll('.topic-chip'));
+  const hiddenTopics = document.getElementById('selectedTopicsInput');
+  const syncTopics = () => {
+    if (!hiddenTopics) return;
+    const selected = chipBtns
+      .filter((btn) => btn.getAttribute('aria-pressed') === 'true')
+      .map((btn) => btn.dataset.topic || '');
+    hiddenTopics.value = selected.join(', ');
+  };
+
+  chipBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(next));
+      btn.classList.toggle('is-active', next);
+      syncTopics();
+    });
+  });
 
   const form = document.getElementById('contactPageForm');
   const ok = document.getElementById('contactFormOk');
@@ -113,6 +154,11 @@ const baiduUrl =
       ok.textContent = successMsg;
       ok.hidden = false;
       form.reset();
+      chipBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('is-active');
+      });
+      syncTopics();
     });
   }
 </script>

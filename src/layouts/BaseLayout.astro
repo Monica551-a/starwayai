@@ -176,15 +176,18 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
           <a href={withBase(routes.home)} aria-label={t.companyName}>
             <img src={withBase('/images/STARWAY_Logo_Horizontal_Dark.png')} alt="STARWAY" class="footer-logo" />
           </a>
-          <p class="footer-meta">{t.address}</p>
-          <p class="footer-meta">
-            <a href={t.phoneHref}>{t.phoneDisplay}</a>
-            <span class="footer-sep">/</span>
-            <a href={t.mobileHref}>{t.mobileDisplay}</a>
-          </p>
-          <p class="footer-meta">
-            <a href={`mailto:${t.email}`}>{t.email}</a>
-          </p>
+          <p class="footer-tagline">{t.footer.tagline}</p>
+          <div class="footer-contact-group">
+            <p class="footer-meta footer-email">
+              <a href={`mailto:${t.email}`}>{t.email}</a>
+            </p>
+            <p class="footer-meta">
+              <a href={t.phoneHref}>{t.phoneDisplay}</a>
+              <span class="footer-sep">/</span>
+              <a href={t.mobileHref}>{t.mobileDisplay}</a>
+            </p>
+            <p class="footer-meta">{t.address}</p>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -194,13 +197,12 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
           ))}
         </div>
 
-        <div class="footer-col footer-col-sol">
+        <div class="footer-col">
           <h4>{t.footer.solCol}</h4>
-          <div class="footer-sol-links">
-            {t.solutions.map((sol) => (
-              <a href={withBase(`${routes.solutions}#${sol.id}`)}>{sol.tab}</a>
-            ))}
-          </div>
+          {t.solutions.slice(0, 4).map((sol) => (
+            <a href={withBase(`${routes.solutions}#${sol.id}`)}>{sol.tab}</a>
+          ))}
+          <a href={withBase(routes.solutions)} class="footer-more-link">{t.footer.solAllLabel}</a>
         </div>
 
         <div class="footer-col">
