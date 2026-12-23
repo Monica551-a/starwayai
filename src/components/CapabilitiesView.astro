@@ -135,6 +135,11 @@ const capIds = t.capabilities.map((c) => c.id);
 
     moveIndicator(indicatorReady && changed);
 
+    const activeBtnForCrumb = buttons.find((b) => b.dataset.capTab === activeId);
+    if (typeof window.__starwaySetBreadcrumbSub === 'function') {
+      window.__starwaySetBreadcrumbSub(activeBtnForCrumb ? activeBtnForCrumb.textContent?.trim() || null : null);
+    }
+
     if (updateHash) {
       try {
         window.history.replaceState(null, '', `#${activeId}`);

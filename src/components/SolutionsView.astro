@@ -186,6 +186,18 @@ const solIds = t.solutions.map((s) => s.id);
 
     moveIndicator(indicatorReady && changed);
 
+    if (typeof window.__starwaySetBreadcrumbSub === 'function') {
+      if (activeFilter === 'all') {
+        window.__starwaySetBreadcrumbSub(null);
+      } else {
+        const activeBtnForCrumb = buttons.find((b) => b.dataset.solFilter === activeFilter);
+        window.__starwaySetBreadcrumbSub(
+          activeBtnForCrumb ? activeBtnForCrumb.textContent?.trim() || null : null,
+          () => applyFilter('all', { updateHash: true, animatePanel: true, scrollBtn: true, scrollTop: true })
+        );
+      }
+    }
+
     if (scrollTop && contentTop) {
       const rect = contentTop.getBoundingClientRect();
       if (rect.top < 68) {

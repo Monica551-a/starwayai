@@ -409,10 +409,71 @@ html[lang="en"] .hero-title {
   transition: opacity 0.2s ease;
 }
 
+/* Breadcrumb Navigation Bar */
+.breadcrumb-bar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb-link,
+.breadcrumb-btn,
+.breadcrumb-parent {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.breadcrumb-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.breadcrumb-link:hover,
+.breadcrumb-btn:hover {
+  color: var(--brand);
+}
+
+.breadcrumb-sep {
+  display: inline-flex;
+  align-items: center;
+  color: #9CA3AF;
+}
+
+.breadcrumb-current {
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.breadcrumb-bar [hidden] {
+  display: none !important;
+}
+
 /* Subpage Intro Header */
 .page-hero {
   background: var(--surface-solid);
-  padding: 68px 0 56px;
+  padding: 56px 0 52px;
 }
 
 .page-hero-title {
@@ -1274,7 +1335,7 @@ html[lang="en"] .pill-filter-btn {
 
 /* Contact Page */
 .contact-section {
-  padding: 72px 0 104px;
+  padding: 56px 0 96px;
 }
 
 .contact-layout {
