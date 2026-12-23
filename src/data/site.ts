@@ -371,6 +371,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       aboutCol: '关于星为',
       aboutLinks: [
         { label: '公司简介与研发团队', href: '/about/' },
+        { label: '愿景与价值观', href: '/about/#values' },
         { label: '企业资质与知识产权', href: '/about/#credentials' },
         { label: '联系地址与商务对接', href: '/contact/' },
       ],
@@ -794,6 +795,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       aboutCol: 'Company',
       aboutLinks: [
         { label: 'Company & R&D Team', href: '/en/about/' },
+        { label: 'Vision & Values', href: '/en/about/#values' },
         { label: 'Qualifications & IP', href: '/en/about/#credentials' },
         { label: 'Office & Contact', href: '/en/contact/' },
       ],

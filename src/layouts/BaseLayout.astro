@@ -179,9 +179,10 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
           <p class="footer-meta">{t.address}</p>
           <p class="footer-meta">
             <a href={t.phoneHref}>{t.phoneDisplay}</a>
-            <span> / </span>
+            <span class="footer-sep">/</span>
             <a href={t.mobileHref}>{t.mobileDisplay}</a>
-            <span> / </span>
+          </p>
+          <p class="footer-meta">
             <a href={`mailto:${t.email}`}>{t.email}</a>
           </p>
         </div>
@@ -193,11 +194,13 @@ const orgSchemaJson = JSON.stringify(orgSchema).replace(/</g, '\\u003c');
           ))}
         </div>
 
-        <div class="footer-col">
+        <div class="footer-col footer-col-sol">
           <h4>{t.footer.solCol}</h4>
-          {t.solutions.map((sol) => (
-            <a href={withBase(`${routes.solutions}#${sol.id}`)}>{sol.tab}</a>
-          ))}
+          <div class="footer-sol-links">
+            {t.solutions.map((sol) => (
+              <a href={withBase(`${routes.solutions}#${sol.id}`)}>{sol.tab}</a>
+            ))}
+          </div>
         </div>
 
         <div class="footer-col">

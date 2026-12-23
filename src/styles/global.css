@@ -1404,9 +1404,9 @@ html[lang="en"] .prefooter-title {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 48px;
+  grid-template-columns: 1.45fr 0.9fr 1.35fr 0.85fr;
+  gap: 36px 40px;
+  padding-bottom: 44px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -1423,6 +1423,11 @@ html[lang="en"] .prefooter-title {
   color: #8E95A2;
 }
 
+.footer-sep {
+  margin: 0 6px;
+  color: #525866;
+}
+
 .footer-meta a:hover {
   color: #FFFFFF;
 }
@@ -1431,6 +1436,12 @@ html[lang="en"] .prefooter-title {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.footer-sol-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
 }
 
 .footer-col h4 {
