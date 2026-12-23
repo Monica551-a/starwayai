@@ -322,7 +322,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         {
           idx: '03',
           title: '多项专利与认证',
-          desc: '自主知识产权涵盖发明与实用专利、端边云计算机软件著作权，并具备面向海内外市场准入的 CE、FCC 等工业合规认证。',
+          desc: '自主知识产权涵盖发明与实用专利、端边云计算机软件著作权，并具备面向海内外市场准入的 CCC、SRRC、NAL 及 CE、FCC、RoHS 等工业合规认证。',
         },
       ],
       certWall: [
@@ -751,7 +751,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
         {
           idx: '03',
           title: 'Patents, Software IP & Certifications',
-          desc: 'Independent IP spanning invention and utility patents, edge-to-cloud software copyrights, plus CE, FCC, and industrial compliance certifications for global market access.',
+          desc: 'Independent IP spanning invention and utility patents, edge-to-cloud software copyrights, plus CCC, SRRC, NAL, CE, FCC, and RoHS compliance certifications for domestic and global deployment.',
         },
       ],
       certWall: [
