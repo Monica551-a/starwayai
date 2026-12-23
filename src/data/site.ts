@@ -177,7 +177,9 @@ export interface LocaleContent {
     msgPlaceholder: string;
     requiredHint: string;
     submitBtn: string;
+    submittingBtn: string;
     submitSuccess: string;
+    submitError: string;
   };
   prefooter: {
     title: string;
@@ -368,7 +370,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       msgPlaceholder: '简述应用场景、设备接入方式、预期交付周期或定制诉求…',
       requiredHint: '* 为必填项',
       submitBtn: '提交咨询',
-      submitSuccess: '已收到您的咨询意向（当前为本地预览环境；正式上线阿里云后将直连企业邮箱与飞书提醒）。',
+      submittingBtn: '提交中…',
+      submitSuccess: '感谢您的咨询，我们已收到您的项目信息，工程与商务团队将在 1 个工作日内与您联系。',
+      submitError: '提交暂未成功，请稍后重试，或直接发邮件至 info@starwayai.com / 致电 0510-82806116。',
     },
     prefooter: {
       title: '工业级高可靠连接与边缘智能\n携手伙伴共建端边云数字底座',
@@ -798,7 +802,9 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       msgPlaceholder: 'Briefly describe your scenario, field interfaces, or delivery timeline…',
       requiredHint: '* Required fields',
       submitBtn: 'Submit Inquiry',
-      submitSuccess: 'Inquiry received (local preview mode — production connects directly to Starway business email & Feishu alerts).',
+      submittingBtn: 'Sending…',
+      submitSuccess: 'Thank you for reaching out. We have received your inquiry and our engineering team will respond within one business day.',
+      submitError: 'Submission failed. Please try again shortly or email info@starwayai.com directly.',
     },
     prefooter: {
       title: 'Industrial-Grade Connectivity & Edge AI\nBuilt for Mission-Critical Operations',

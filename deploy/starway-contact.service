@@ -1,0 +1,20 @@
+[Unit]
+Description=Starway Website Contact Form Receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+EnvironmentFile=-/etc/starwayai/contact.env
+ExecStart=/usr/bin/python3 /opt/starwayai/contact-api.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/starwayai
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

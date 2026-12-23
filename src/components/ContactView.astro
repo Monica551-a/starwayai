@@ -71,6 +71,9 @@ const baiduUrl =
     <div class="contact-form-card">
       <h2>{c.formTitle}</h2>
       <form class="form-grid" id="contactPageForm">
+        <div class="hp-field" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
         <div class="form-row-2">
           <label class="field">
             <span>{c.nameLabel}</span>
@@ -105,16 +108,26 @@ const baiduUrl =
         </label>
 
         <div class="form-actions">
-          <button type="submit" class="pill-btn pill-btn-brand pill-btn-lg">{c.submitBtn}</button>
+          <button type="submit" class="pill-btn pill-btn-brand pill-btn-lg" id="contactSubmitBtn">{c.submitBtn}</button>
           <span class="form-hint">{c.requiredHint}</span>
         </div>
-        <p class="form-ok" id="contactFormOk" hidden></p>
+        <p class="form-ok" id="contactFormOk" role="status" hidden></p>
+        <p class="form-err" id="contactFormErr" role="alert" hidden></p>
       </form>
     </div>
   </div>
 </section>
 
-<script define:vars={{ copyText: c.copyBtn, copiedText: c.copiedBtn, successMsg: c.submitSuccess, emailVal: t.email }}>
+<script define:vars={{
+  copyText: c.copyBtn,
+  copiedText: c.copiedBtn,
+  submitText: c.submitBtn,
+  submittingText: c.submittingBtn,
+  successMsg: c.submitSuccess,
+  errorMsg: c.submitError,
+  emailVal: t.email,
+  pageLocale: locale,
+}}>
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
     const labelEl = copyBtn.querySelector('.copy-btn-text');
@@ -153,18 +166,57 @@ const baiduUrl =
   });
 
   const form = document.getElementById('contactPageForm');
+  const submitBtn = document.getElementById('contactSubmitBtn');
   const ok = document.getElementById('contactFormOk');
-  if (form && ok) {
-    form.addEventListener('submit', (e) => {
+  const err = document.getElementById('contactFormErr');
+  if (form && ok && err) {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      ok.textContent = successMsg;
-      ok.hidden = false;
-      form.reset();
-      chipBtns.forEach((btn) => {
-        btn.setAttribute('aria-pressed', 'false');
-        btn.classList.remove('is-active');
-      });
-      syncTopics();
+      ok.hidden = true;
+      err.hidden = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = submittingText;
+      }
+
+      const fd = new FormData(form);
+      const payload = {
+        name: String(fd.get('name') || '').trim(),
+        company: String(fd.get('company') || '').trim(),
+        contact: String(fd.get('contact') || '').trim(),
+        topics: String(fd.get('topics') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+        website: String(fd.get('website') || '').trim(),
+        locale: pageLocale,
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'request_failed');
+        }
+        ok.textContent = successMsg;
+        ok.hidden = false;
+        form.reset();
+        chipBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.classList.remove('is-active');
+        });
+        syncTopics();
+      } catch (_) {
+        err.textContent = errorMsg;
+        err.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitText;
+        }
+      }
     });
   }
 </script>
