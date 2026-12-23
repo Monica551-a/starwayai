@@ -1,0 +1,51 @@
+---
+import PreFooterCta from './PreFooterCta.astro';
+import { CONTENT, withBase, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">{t.aboutPage.title}</h1>
+    <p class="page-hero-lead">{t.aboutPage.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-feature">
+      <div class="about-feature-media">
+        <img src={withBase('/images/iot-park.webp')} alt={t.aboutPage.visualAlt} class="about-feature-img" />
+      </div>
+      <div class="about-feature-copy">
+        <h2 class="about-feature-title">{t.companyName}</h2>
+        <p>{t.aboutPage.p1}</p>
+        <p>{t.aboutPage.p2}</p>
+        <p>{t.aboutPage.p3}</p>
+      </div>
+    </div>
+
+    <div class="cred-header section-head-row" id="credentials">
+      <h2 class="section-title">{t.aboutPage.credHeading}</h2>
+      <p class="section-desc">{t.aboutPage.credNote}</p>
+    </div>
+
+    <div class="cred-row">
+      {t.aboutPage.credentials.map((cred) => (
+        <div class="cred-item">
+          <span class="cred-idx">{cred.idx}</span>
+          <h3>{cred.title}</h3>
+          <p>{cred.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<PreFooterCta locale={locale} />

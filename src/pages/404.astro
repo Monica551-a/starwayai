@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/site';
+---
+<BaseLayout locale="zh" pageKey="home" customTitle="页面未找到 — 星为智能 STARWAY">
+  <section class="notfound-wrap">
+    <div class="container">
+      <p class="notfound-code">404</p>
+      <h1 class="section-title" style="margin-bottom:14px;">页面未找到 / Page Not Found</h1>
+      <p style="color:#525866;margin:0 auto 32px;max-width:480px;">
+        您访问的页面可能已移动或不存在，请返回首页继续浏览。
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href={withBase('/')} class="pill-btn pill-btn-brand pill-btn-sm">返回中文首页</a>
+        <a href={withBase('/en/')} class="pill-btn pill-btn-sm">English Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

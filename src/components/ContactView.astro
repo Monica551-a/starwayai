@@ -1,0 +1,119 @@
+---
+import { CONTENT, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+const c = t.contactPage;
+const amapUrl =
+  'https://uri.amap.com/search?keyword=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%97%A0%E9%94%A1%E5%B8%82%E6%96%B0%E5%90%B4%E5%8C%BA%E6%99%AF%E8%B4%A4%E8%B7%AF52%E5%8F%B7';
+const baiduUrl =
+  'https://api.map.baidu.com/geocoder?address=%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%97%A0%E9%94%A1%E5%B8%82%E6%96%B0%E5%90%B4%E5%8C%BA%E6%99%AF%E8%B4%A4%E8%B7%AF52%E5%8F%B7&output=html&src=starwayai';
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">{c.title}</h1>
+    <p class="page-hero-lead">{c.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div>
+      <dl class="contact-dl">
+        <div class="contact-dl-row">
+          <dt>{c.officeLabel}</dt>
+          <dd>{t.address}</dd>
+        </div>
+        <div class="contact-dl-row">
+          <dt>{c.phoneLabel}</dt>
+          <dd><a href={t.phoneHref} class="micro-link">{t.phoneDisplay}</a></dd>
+        </div>
+        <div class="contact-dl-row">
+          <dt>{c.emailLabel}</dt>
+          <dd>
+            <a href={`mailto:${t.email}`} class="text-action">{t.email}</a>
+            <button type="button" class="copy-pill" id="copyEmailBtn">{c.copyBtn}</button>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="map-box">
+        <strong>{c.mapTitle}</strong>
+        <p>{c.mapSub}</p>
+        <div class="map-links">
+          <a href={amapUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.amapBtn}</a>
+          <a href={baiduUrl} target="_blank" rel="noopener noreferrer" class="text-action">{c.baiduBtn}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <h2>{c.formTitle}</h2>
+      <form class="form-grid" id="contactPageForm">
+        <div class="form-row-2">
+          <label class="field">
+            <span>{c.nameLabel}</span>
+            <input type="text" required placeholder={c.namePlaceholder} />
+          </label>
+          <label class="field">
+            <span>{c.companyLabel}</span>
+            <input type="text" required placeholder={c.companyPlaceholder} />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>{c.contactLabel}</span>
+            <input type="text" required placeholder={c.contactPlaceholder} />
+          </label>
+          <label class="field">
+            <span>{c.topicLabel}</span>
+            <select>
+              {c.topics.map((topic) => (
+                <option value={topic}>{topic}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>{c.msgLabel}</span>
+          <textarea rows="4" placeholder={c.msgPlaceholder}></textarea>
+        </label>
+        <div style="margin-top:6px;">
+          <button type="submit" class="pill-btn pill-btn-brand pill-btn-lg pill-btn-glow">{c.submitBtn}</button>
+          <p class="form-ok" id="contactFormOk" hidden></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ copyText: c.copyBtn, copiedText: c.copiedBtn, successMsg: c.submitSuccess, emailVal: t.email }}>
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailVal);
+      } catch (_) {}
+      copyBtn.textContent = copiedText;
+      setTimeout(() => {
+        copyBtn.textContent = copyText;
+      }, 1800);
+    });
+  }
+
+  const form = document.getElementById('contactPageForm');
+  const ok = document.getElementById('contactFormOk');
+  if (form && ok) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ok.textContent = successMsg;
+      ok.hidden = false;
+      form.reset();
+    });
+  }
+</script>

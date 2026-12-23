@@ -1,0 +1,302 @@
+---
+import PreFooterCta from './PreFooterCta.astro';
+import { CONTENT, PARTNER_LOGOS, ROUTES, withBase, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+const routes = ROUTES[locale];
+const capMap = Object.fromEntries(t.capabilities.map((c) => [c.id, c]));
+const solutionsWithBase = t.solutions.map((s) => ({
+  ...s,
+  image: withBase(s.image),
+}));
+const solutionsPayload = JSON.stringify(solutionsWithBase).replace(/</g, '\\u003c');
+const solutionsBaseHref = withBase(routes.solutions);
+---
+
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1 class="hero-title">{t.hero.title}</h1>
+      <p class="hero-sub">{t.hero.sub}</p>
+      <div class="hero-actions">
+        <a href={withBase(routes.capabilities)} class="pill-btn pill-btn-brand pill-btn-lg pill-btn-glow">
+          {t.hero.primaryCta}
+        </a>
+        <a href={withBase(routes.solutions)} class="text-action">
+          {t.hero.secondaryLink}
+        </a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src={withBase('/images/hero-aiot-mono.webp')} alt="AIoT Industrial Connectivity Architecture" class="hero-art-img" />
+    </div>
+  </div>
+</section>
+
+<!-- Partner Logo Strip (Monochrome, clean 2-row balanced showcase) -->
+<section class="partners-section" aria-label={t.homeSections.partnersLead}>
+  <div class="container">
+    <p class="partners-lead">{t.homeSections.partnersLead}</p>
+    <div class="partners-rows">
+      <div class="partners-row">
+        {PARTNER_LOGOS.slice(0, 7).map((logo) => (
+          <div class="partner-item" title={logo.name}>
+            {logo.src ? (
+              <img
+                src={withBase(logo.src)}
+                alt={logo.name}
+                style={`height:${logo.height || 24}px;`}
+                class="partner-img"
+                loading="lazy"
+              />
+            ) : (
+              <span class="partner-wordmark">{logo.name}</span>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="partners-row">
+        {PARTNER_LOGOS.slice(7).map((logo) => (
+          <div class="partner-item" title={logo.name}>
+            {logo.src ? (
+              <img
+                src={withBase(logo.src)}
+                alt={logo.name}
+                style={`height:${logo.height || 24}px;`}
+                class="partner-img"
+                loading="lazy"
+              />
+            ) : (
+              <span class="partner-wordmark">{logo.name}</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Capabilities Asymmetric Bento -->
+<section class="section" id="capabilities">
+  <div class="container">
+    <div class="section-head-row">
+      <h2 class="section-title">{t.homeSections.capHeading}</h2>
+      <p class="section-desc">{t.homeSections.capDesc}</p>
+    </div>
+
+    <div class="bento-top">
+      <a href={withBase(`${routes.capabilities}#routing`)} class="bento-card bento-featured">
+        <div class="bento-copy">
+          <h3 class="bento-title">{capMap.routing.title}</h3>
+          <p class="bento-text">{capMap.routing.summary}</p>
+          <span class="text-action">{t.homeSections.capLearnMore}</span>
+        </div>
+        <div class="bento-hw-stage">
+          <img src={withBase('/images/hw-gateway-clean.webp')} alt={capMap.routing.imageAlt} class="bento-hw-img" />
+        </div>
+      </a>
+
+      <div class="bento-right-stack">
+        <a href={withBase(`${routes.capabilities}#edge`)} class="bento-card bento-gradient">
+          <div class="bento-copy">
+            <h3 class="bento-title">{capMap.edge.title}</h3>
+            <p class="bento-text">{capMap.edge.summary}</p>
+            <span class="text-action">{t.homeSections.capLearnMore}</span>
+          </div>
+        </a>
+
+        <a href={withBase(`${routes.capabilities}#daq`)} class="bento-card bento-split-hw">
+          <div class="bento-copy">
+            <h3 class="bento-title">{capMap.daq.title}</h3>
+            <p class="bento-text">{capMap.daq.summary}</p>
+            <span class="text-action">{t.homeSections.capLearnMore}</span>
+          </div>
+          <div class="bento-mini-hw">
+            <img src={withBase('/images/hw-terminal.webp')} alt={capMap.daq.imageAlt} class="bento-terminal-img" />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="bento-bottom">
+      <div class="group-box">
+        <div class="group-box-head">
+          <div>
+            <h3 class="bento-title">{capMap.switching.title}</h3>
+            <p class="bento-text">{capMap.switching.summary}</p>
+          </div>
+          <a href={withBase(`${routes.capabilities}#switching`)} class="text-action">{t.homeSections.capDetailShort}</a>
+        </div>
+        <div class="subcard-row">
+          {capMap.switching.points.slice(0, 2).map((pt) => (
+            <div class="subcard">
+              <h4>{pt.h}</h4>
+              <p>{pt.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="group-box">
+        <div class="group-box-head">
+          <div>
+            <h3 class="bento-title">{capMap.cloud.title}</h3>
+            <p class="bento-text">{capMap.cloud.summary}</p>
+          </div>
+          <a href={withBase(`${routes.capabilities}#cloud`)} class="text-action">{t.homeSections.capDetailShort}</a>
+        </div>
+        <div class="subcard-row">
+          {capMap.cloud.points.slice(0, 2).map((pt) => (
+            <div class="subcard">
+              <h4>{pt.h}</h4>
+              <p>{pt.p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="section-foot-link">
+      <a href={withBase(routes.capabilities)} class="text-action">{t.homeSections.capAllLink}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Industry Solutions Interactive Switcher -->
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="sol-top-bar">
+      <div>
+        <h2 class="section-title">{t.homeSections.solHeading}</h2>
+        <p class="section-desc">{t.homeSections.solDesc}</p>
+      </div>
+      <div class="sol-arrows" aria-label="Switch Solution">
+        <button type="button" class="circle-arrow" id="homeSolPrev" aria-label="Previous">←</button>
+        <button type="button" class="circle-arrow" id="homeSolNext" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="sol-tabs" role="tablist" id="homeSolTabs">
+      {solutionsWithBase.map((sol, idx) => (
+        <button
+          type="button"
+          class:list={['sol-tab', { active: idx === 0 }]}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-sol-idx={idx}
+        >
+          {sol.tab}
+        </button>
+      ))}
+    </div>
+
+    <div class="sol-stage">
+      <div class="sol-stage-media">
+        <img
+          id="homeSolImg"
+          src={solutionsWithBase[0].image}
+          alt={solutionsWithBase[0].imageAlt}
+          class="sol-stage-img"
+        />
+      </div>
+      <div class="sol-stage-copy">
+        <h3 class="sol-stage-title" id="homeSolTitle">{solutionsWithBase[0].title}</h3>
+        <p class="sol-stage-summary" id="homeSolSummary">{solutionsWithBase[0].summary}</p>
+        <div class="sol-points" id="homeSolPoints">
+          {solutionsWithBase[0].points.map((pt) => (
+            <div class="sol-point">
+              <strong>{pt.h}</strong>
+              <span>{pt.p}</span>
+            </div>
+          ))}
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <a href={withBase(routes.contact)} class="pill-btn pill-btn-sm">{t.homeSections.solCta}</a>
+          <a href={`${solutionsBaseHref}#${solutionsWithBase[0].id}`} id="homeSolDetailLink" class="text-action">
+            {t.homeSections.solAllLink}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About & Credentials Preview -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head-row">
+      <h2 class="section-title">{t.homeSections.aboutHeading}</h2>
+      <p class="section-desc">{t.homeSections.aboutLead}</p>
+    </div>
+
+    <div class="about-feature">
+      <div class="about-feature-media">
+        <img src={withBase('/images/iot-park.webp')} alt={t.aboutPage.visualAlt} class="about-feature-img" loading="lazy" />
+      </div>
+      <div class="about-feature-copy">
+        <p>{t.aboutPage.p1}</p>
+        <p>{t.aboutPage.p2}</p>
+        <a href={withBase(routes.about)} class="text-action">{t.homeSections.aboutMore}</a>
+      </div>
+    </div>
+
+    <div class="cred-row">
+      {t.aboutPage.credentials.map((cred) => (
+        <div class="cred-item">
+          <span class="cred-idx">{cred.idx}</span>
+          <h3>{cred.title}</h3>
+          <p>{cred.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<PreFooterCta locale={locale} />
+
+<script type="application/json" id="homeSolutionsData" set:html={solutionsPayload} />
+<script define:vars={{ solutionsBase: solutionsBaseHref }}>
+  const dataEl = document.getElementById('homeSolutionsData');
+  const solutions = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+  let activeIdx = 0;
+
+  function updateSolution(idx) {
+    if (!solutions.length) return;
+    activeIdx = (idx + solutions.length) % solutions.length;
+    const item = solutions[activeIdx];
+    const img = document.getElementById('homeSolImg');
+    const title = document.getElementById('homeSolTitle');
+    const summary = document.getElementById('homeSolSummary');
+    const points = document.getElementById('homeSolPoints');
+    const link = document.getElementById('homeSolDetailLink');
+    if (img) {
+      img.src = item.image;
+      img.alt = item.imageAlt;
+    }
+    if (title) title.textContent = item.title;
+    if (summary) summary.textContent = item.summary;
+    if (points) {
+      points.innerHTML = item.points
+        .map((pt) => `<div class="sol-point"><strong>${pt.h}</strong><span>${pt.p}</span></div>`)
+        .join('');
+    }
+    if (link) link.href = `${solutionsBase}#${item.id}`;
+    document.querySelectorAll('#homeSolTabs .sol-tab').forEach((tab, i) => {
+      const isAct = i === activeIdx;
+      tab.classList.toggle('active', isAct);
+      tab.setAttribute('aria-selected', String(isAct));
+    });
+  }
+
+  document.querySelectorAll('#homeSolTabs .sol-tab').forEach((btn) => {
+    btn.addEventListener('click', () => updateSolution(Number(btn.dataset.solIdx || 0)));
+  });
+  document.getElementById('homeSolPrev')?.addEventListener('click', () => updateSolution(activeIdx - 1));
+  document.getElementById('homeSolNext')?.addEventListener('click', () => updateSolution(activeIdx + 1));
+</script>

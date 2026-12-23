@@ -1,0 +1,27 @@
+---
+import { CONTENT, ROUTES, withBase, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+const routes = ROUTES[locale];
+---
+<section class="prefooter-cta">
+  <div class="container prefooter-inner">
+    <h2 class="prefooter-title">{t.prefooter.title}</h2>
+    <div class="prefooter-btn-wrap">
+      <a href={withBase(routes.contact)} class="pill-btn pill-btn-brand pill-btn-lg pill-btn-glow">
+        {t.prefooter.btn}
+      </a>
+    </div>
+    <div class="prefooter-micro">
+      <span>{t.prefooter.microLead}</span>
+      <a href={`mailto:${t.email}`} class="text-action">{t.email} →</a>
+      <span class="micro-sep">·</span>
+      <a href={t.phoneHref} class="micro-link">{t.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

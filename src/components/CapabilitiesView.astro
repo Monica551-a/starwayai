@@ -1,0 +1,64 @@
+---
+import PreFooterCta from './PreFooterCta.astro';
+import { CONTENT, ROUTES, withBase, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = CONTENT[locale];
+const routes = ROUTES[locale];
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-hero-title">{t.capabilitiesPage.title}</h1>
+    <p class="page-hero-lead">{t.capabilitiesPage.lead}</p>
+    <nav class="anchor-nav" aria-label="Capability Sections">
+      {t.capabilities.map((cap) => (
+        <a href={`#${cap.id}`}>{cap.num} {cap.shortTitle}</a>
+      ))}
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cap-detail-list">
+    {t.capabilities.map((cap) => (
+      <article class="cap-detail-band" id={cap.id}>
+        <div class="cap-detail-top">
+          <div>
+            <span class="cap-detail-num">{cap.num}</span>
+            <h2 class="cap-detail-title">{cap.title}</h2>
+            <p class="cap-detail-intro">{cap.detailIntro}</p>
+          </div>
+          {cap.image && (
+            <div class:list={['cap-detail-visual', { framed: cap.imageMode === 'framed' }]}>
+              <img src={withBase(cap.image)} alt={cap.imageAlt || cap.title} loading="lazy" />
+            </div>
+          )}
+        </div>
+
+        <div class="cap-detail-points">
+          {cap.points.map((pt) => (
+            <div class="cap-detail-card">
+              <h3>{pt.h}</h3>
+              <p>{pt.p}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="cap-detail-foot">
+          <div>
+            <strong>{t.capabilitiesPage.applicableLabel}</strong>
+            <span>{cap.scenarios}</span>
+          </div>
+          <a href={withBase(routes.contact)} class="text-action">{t.capabilitiesPage.consultLink}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<PreFooterCta locale={locale} />
